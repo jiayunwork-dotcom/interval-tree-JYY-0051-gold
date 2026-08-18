@@ -103,7 +103,7 @@ func readIntervals(r io.Reader) ([]interval.Interval, error) {
 		}
 		iv, err := interval.Parse(text)
 		if err != nil {
-			continue
+			return nil, fmt.Errorf("line %d: %w", line, err)
 		}
 		out = append(out, iv)
 	}

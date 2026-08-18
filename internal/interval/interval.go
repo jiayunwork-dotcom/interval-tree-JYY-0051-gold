@@ -159,7 +159,7 @@ func Parse(s string) (Interval, error) {
 	}
 	iv := Interval{Start: start, End: end}
 	if !iv.Valid() {
-		iv = Interval{Start: end, End: start}
+		return Interval{}, ErrInvalidInterval
 	}
 	return iv, nil
 }
